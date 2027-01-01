@@ -2,3 +2,19 @@ packages:
   - "packages/*"
   - "packages/@openmaic/*"
   - "!packages/docs" # standalone docs sub-app: own lockfile, build, deploy
+
+# Install scripts pnpm may run. canvas builds or downloads its native module; esbuild checks its platform binary.
+onlyBuiltDependencies:
+  - canvas
+  - esbuild
+# Scripts that do nothing the app needs: banners (core-js, es5-ext), a no-op (@google/genai), version checks
+# (@alicloud/openapi-core, protobufjs), an optional service-worker copy (msw), and CUDA downloads (onnxruntime-node,
+# whose CPU binaries ship in the package). Listed so pnpm stops warning about them.
+ignoredBuiltDependencies:
+  - "@alicloud/openapi-core"
+  - "@google/genai"
+  - core-js
+  - es5-ext
+  - msw
+  - onnxruntime-node
+  - protobufjs
